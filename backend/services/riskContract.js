@@ -1,5 +1,5 @@
 /**
- * Unified risk contract — mirrors `mobile/src/lib/riskContract.ts` and
+ * Unified risk contract — mirrors `src/lib/riskContract.ts` and
  * `RiskContract.kt` so native sync responses deserialize correctly.
  */
 

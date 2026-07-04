@@ -9,7 +9,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const mobileEnvPath = resolve(__dirname, "../../mobile/.env");
+const mobileEnvPath = resolve(__dirname, "../../.env");
 
 function readMobileEnv(key) {
   if (!existsSync(mobileEnvPath)) return "";

@@ -4,7 +4,7 @@ Last updated: July 2026
 
 This document describes what is **working**, **simulated/fake**, **broken**, and **still needs development** across the Promonize mobile app and backend. Use it as the source of truth for launch readiness and prioritization.
 
-Related: [DEV_PLAN_TO_PHASE4.md](../mobile/docs/DEV_PLAN_TO_PHASE4.md)
+Related: [DEV_PLAN_TO_PHASE4.md](./DEV_PLAN_TO_PHASE4.md)
 
 ---
 
@@ -32,10 +32,10 @@ Related: [DEV_PLAN_TO_PHASE4.md](../mobile/docs/DEV_PLAN_TO_PHASE4.md)
 | Link scan | `POST /scan/link` → Groq | Same |
 | Assistant follow-up | `POST /scan/assistant` → Groq | Same + prior scan context |
 | General Assistant chat | `POST /scan/chat` → Groq | Same |
-| Local scan history | AsyncStorage (`mobile/src/lib/analysis.ts`) | Always works offline |
+| Local scan history | AsyncStorage (`src/lib/analysis.ts`) | Always works offline |
 | Psychology / tactic chips | Backend `psychologyTactics.js` + client `scamTactics.ts` + local regex | Scan must succeed |
 
-**Key files:** `mobile/src/screens/HomeScreen.tsx`, `AssistantScreen.tsx`, `backend/services/aiService.js`, `backend/controllers/scanControllers.js`
+**Key files:** `src/screens/HomeScreen.tsx`, `AssistantScreen.tsx`, `backend/services/aiService.js`, `backend/controllers/scanControllers.js`
 
 ---
 
@@ -49,7 +49,7 @@ Related: [DEV_PLAN_TO_PHASE4.md](../mobile/docs/DEV_PLAN_TO_PHASE4.md)
 | Family households | Supabase RPCs | `backend/db/households_schema.sql`, `entitlements_schema.sql` |
 | Server entitlements | RPC `get_effective_entitlement` | Entitlements row + webhook for purchases |
 
-**Key files:** `mobile/src/lib/supabase.ts`, `mobile/src/lib/entitlements.ts`, `mobile/src/lib/household.ts`
+**Key files:** `src/lib/supabase.ts`, `src/lib/entitlements.ts`, `src/lib/household.ts`
 
 ---
 
@@ -62,7 +62,7 @@ Related: [DEV_PLAN_TO_PHASE4.md](../mobile/docs/DEV_PLAN_TO_PHASE4.md)
 | Webhook → Supabase entitlements | Real | `POST /billing/revenuecat/webhook`, `DATABASE_URL`, `REVENUECAT_WEBHOOK_AUTH`, `REVENUECAT_SECRET_API_KEY` |
 | Restore purchases | Real | RevenueCat SDK |
 
-**Key files:** `mobile/src/context/SubscriptionContext.tsx`, `mobile/src/lib/revenuecat.ts`, `backend/controllers/billingControllers.js`
+**Key files:** `src/context/SubscriptionContext.tsx`, `src/lib/revenuecat.ts`, `backend/controllers/billingControllers.js`
 
 ---
 
@@ -81,7 +81,7 @@ On-device protection works **without the JS runtime** when permissions are grant
 | `ShieldForegroundService` | Always-on when enabled | User setting + `alwaysOnEnabled` flag |
 | JS path (app open) | `POST /scan/sms`, `POST /scan/call` + block list merge | Backend reachable |
 
-When the app **is open**, SMS and call events also flow through cloud AI via `mobile/src/lib/phoneShieldLive.ts` (`POST /scan/sms`, `POST /scan/call`).
+When the app **is open**, SMS and call events also flow through cloud AI via `src/lib/phoneShieldLive.ts` (`POST /scan/sms`, `POST /scan/call`).
 
 **Call auto-block flow (verified July 2026 on emulator):** scam SMS → native risk cached (≥70) + block list → follow-up call **rejected** by `ShieldCallScreeningService` (`INCOMING_REJECTED`). Numbers previously flagged at ≥35 from SMS are escalated to block on call.
 
@@ -89,7 +89,7 @@ When the app **is open**, SMS and call events also flow through cloud AI via `mo
 
 **URL precheck:** local heuristics first → `POST /scan/url/precheck` if backend reachable → offline fallback if not.
 
-**Remote flags:** `GET /shield/flags` → `mobile/src/lib/remoteFlags.ts` → `shieldRolloutController.ts`
+**Remote flags:** `GET /shield/flags` → `src/lib/remoteFlags.ts` → `shieldRolloutController.ts`
 
 **Env flags (mobile):** `EXPO_PUBLIC_PHONE_SHIELD_ENABLED`, `EXPO_PUBLIC_PHONE_SHIELD_DEVICE_SCAN_ENABLED`, `EXPO_PUBLIC_PHONE_SHIELD_URL_GUARD_ENABLED`
 
@@ -164,7 +164,7 @@ Duplicate shield routes also exist under `/scan/events` and `/scan/status` — m
 
 13. **iOS alert strategy** — notification extension / Live Activities / reporting flow
 14. **Native iOS Share Extension**
-15. **Behavior events upload** — local only today (`mobile/src/lib/behaviorEvents.ts`)
+15. **Behavior events upload** — local only today (`src/lib/behaviorEvents.ts`)
 16. **Email scanning channel** — not started
 17. **Predictive / personalized AI** — foundation only; no model yet
 
@@ -198,13 +198,13 @@ Requires: `npx expo run:android` (or EAS build), not Expo Go.
 | Clipboard quick-check | **Partial** — user-initiated |
 | Guided protection UI | Home “iOS Guided Protection” card |
 
-Documented in: `mobile/src/lib/platformCapabilities.ts`, `mobile/src/lib/iosLinkGuard.ts`
+Documented in: `src/lib/platformCapabilities.ts`, `src/lib/iosLinkGuard.ts`
 
 ---
 
 ## Environment variable checklist
 
-### Mobile (`mobile/.env`)
+### Mobile (`.env` at repo root)
 
 ```env
 EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:3001   # emulator; use LAN IP on physical device
@@ -243,7 +243,7 @@ SHIELD_CLOUD_ESCALATION_ENABLED=
 
 ## Phase alignment
 
-From `mobile/docs/DEV_PLAN_TO_PHASE4.md`:
+From `docs/DEV_PLAN_TO_PHASE4.md`:
 
 | Phase | Description | Audit status |
 |-------|-------------|--------------|

@@ -3,7 +3,7 @@
 Generated from lockfiles in this repository:
 
 - `package-lock.json` (web root)
-- `mobile/package-lock.json` (Expo mobile app)
+- `package-lock.json` (Expo app at repo root)
 - `backend/package-lock.json` (API server)
 
 Method used: parsed each lockfile `packages` map and extracted `name`, `version`, and `license` fields.

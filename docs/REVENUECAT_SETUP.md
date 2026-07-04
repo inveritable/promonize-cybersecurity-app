@@ -14,10 +14,10 @@ Related: [CAPABILITY_AUDIT.md](./CAPABILITY_AUDIT.md) P0 #2.
 | Default offering | RevenueCat **Current** offering |
 | Monthly product id (suggested) | `promonize_premium_monthly` — must contain `premium` in the identifier |
 | Trial | Configure **7-day free trial** on the Test Store product |
-| Price | **$9.99/month** (matches `mobile/src/lib/pricing.ts`) |
+| Price | **$9.99/month** (matches `src/lib/pricing.ts`) |
 | App user id | Supabase `user.id` via `Purchases.logIn()` |
 
-**Key files:** `mobile/src/lib/revenuecat.ts`, `mobile/src/context/SubscriptionContext.tsx`, `backend/controllers/billingControllers.js`
+**Key files:** `src/lib/revenuecat.ts`, `src/context/SubscriptionContext.tsx`, `backend/controllers/billingControllers.js`
 
 ---
 
@@ -39,7 +39,7 @@ Related: [CAPABILITY_AUDIT.md](./CAPABILITY_AUDIT.md) P0 #2.
 
 | Key | Where | Env var |
 |-----|--------|---------|
-| Android public (Test Store) | Project → API keys → `test_…` | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` in `mobile/.env` |
+| Android public (Test Store) | Project → API keys → `test_…` | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` in `.env` |
 | iOS public (Test Store) | Same | `EXPO_PUBLIC_REVENUECAT_IOS_KEY` |
 | Secret REST | Project → API keys → Secret | `REVENUECAT_SECRET_API_KEY` in `backend/.env` |
 
@@ -86,7 +86,7 @@ Requires `DATABASE_URL` in `backend/.env` (already set for Supabase).
    - Supabase `entitlements` row updated (`provider = revenuecat`)
    - RevenueCat dashboard shows active subscriber
 
-**Dev without keys:** set `EXPO_PUBLIC_ALLOW_SIMULATED_BILLING=true` in `mobile/.env` (AsyncStorage only — not production).
+**Dev without keys:** set `EXPO_PUBLIC_ALLOW_SIMULATED_BILLING=true` in `.env` (AsyncStorage only — not production).
 
 **Manual grant (QA):** `node backend/scripts/grant-premium.mjs user@example.com`
 

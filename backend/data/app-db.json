@@ -1,6 +1,29 @@
 {
   "users": [],
-  "scan_history": [],
+  "scan_history": [
+    {
+      "id": "affe7aa7-a6a0-48fc-9423-aeafe2145337",
+      "created_at": "2026-07-04T04:53:51.294Z",
+      "user_id": null,
+      "source": "manual",
+      "scan_type": "link",
+      "input_text": "URGENT: verify your bank account immediately at http://fake-bank.com/login",
+      "normalized_input": "URGENT: verify your bank account immediately at http://fake-bank.com/login",
+      "risk_score": 11,
+      "risk_label": "safe",
+      "verdict": "Safe",
+      "reasons": [
+        "The URL contains the word 'fake', which is a clear indication of a potential scam",
+        "The URL does not use HTTPS, which is a security protocol for secure communication",
+        "The domain name 'fake-bank.com' is not a legitimate bank website",
+        "Urgency language detected."
+      ],
+      "explanation": "Avoid accessing this link as it may be a phishing attempt to steal sensitive information. Legitimate banks always use secure connections (HTTPS) and have verified domain names.",
+      "recommended_action": "Looks relatively safe, but still verify unknown senders before acting.",
+      "model_name": "llama-3.3-70b-versatile",
+      "latency_ms": 652
+    }
+  ],
   "phishing_domains": [],
   "reported_numbers": [
     {
