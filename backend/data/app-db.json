@@ -1,0 +1,82 @@
+{
+  "users": [],
+  "scan_history": [],
+  "phishing_domains": [],
+  "reported_numbers": [
+    {
+      "id": "d9b5a5c2-e62d-488d-9aca-cd1b2f04f2ff",
+      "phone_e164": "+15551231234",
+      "report_count": 1,
+      "severity": "dangerous",
+      "last_reported_at": "2026-04-22T03:23:54.379Z"
+    }
+  ],
+  "scam_patterns": [],
+  "user_reports": [
+    {
+      "id": "6e2f8318-6cf6-46a1-adca-27009e7e2155",
+      "created_at": "2026-04-22T03:23:54.370Z",
+      "user_id": null,
+      "scan_id": null,
+      "report_type": "confirmed_scam",
+      "notes": "Test report"
+    }
+  ],
+  "assistant_activity": [
+    {
+      "id": "b5a36ba6-27c9-4443-94b5-e29d0ac6604b",
+      "created_at": "2026-07-02T03:02:26.827Z",
+      "question": "fgfgrtgbdgbdfdgdggfdgdrgrgg",
+      "answer": "It seems like you might have accidentally sent a jumbled mix of characters. If you meant to send a message or link you're concerned about, please feel free to paste the actual content, and I'll be happy to help you analyze it for any potential scams or threats.\n\nIf you're just testing, that's okay too. In any case, if you ever need to check the safety of a message, link, or anything else, you can send it to me, and I'll do my best to provide you with helpful insights.\n\nPlease let me know if there's anything specific you'd like to check or discuss. I'm here to help with any questions or concerns you might have about staying safe from scams.",
+      "scan_id": null,
+      "verdict": null,
+      "risk_score": null
+    },
+    {
+      "id": "b8852502-f04a-4b96-b753-eee6eff2f351",
+      "created_at": "2026-05-31T04:10:03.116Z",
+      "question": "Explain more about: I had a rough day",
+      "answer": "The input \"I had a rough day\" was scanned and received a medium risk level with a 50% risk percentage. The verdict is \"Suspicious\" mainly because the AI response to this input was unclear, which raised some flags. However, the explanation also mentions that the message itself appears to be a genuine expression of emotion and doesn't contain any suspicious or malicious content. It's likely that the risk is related to how this message might be used in a conversation, rather than the message itself. To be safe, it's recommended to proceed with caution and verify the sender through an official channel if you're unsure about the context.",
+      "scan_id": "1780200107145-9rujn4",
+      "verdict": "Suspicious",
+      "risk_score": 50
+    },
+    {
+      "id": "18b98ea2-f3eb-4af8-b3fd-4e0bb4b29045",
+      "created_at": "2026-05-31T04:01:17.061Z",
+      "question": "Explain more about: Friendly conversation mode",
+      "answer": "The term \"Friendly conversation mode\" in the scan context refers to the input text that was scanned for potential risks. It appears to be a phrase or mode that was being analyzed for suspicious content. The scan result suggests that the message is short and doesn't contain any obvious suspicious content, but the risk level is still medium, with a 50% risk percentage. This is likely due to the brief nature of the message, which may not provide enough context to fully assess its intentions. To be safe, it's recommended to proceed with caution and verify the sender through an official channel.",
+      "scan_id": "1780199796359-by9082",
+      "verdict": "Suspicious",
+      "risk_score": 50
+    },
+    {
+      "id": "90315ae8-7b11-4328-bee5-dbecbc27d657",
+      "created_at": "2026-05-31T03:56:52.534Z",
+      "question": "Explain more about: Friendly conversation mode",
+      "answer": "The \"Friendly conversation mode\" refers to the input text that was scanned for potential risks. In this case, the text simply says \"Friendly conversation mode\" which is a very short and generic message. The scan result indicates a medium risk level of 50%, but the explanation suggests that the message appears to be harmless, likely because it doesn't contain any suspicious content. The AI risk assessment also gives it a base score of 50/100, which is a neutral rating. I would recommend proceeding with caution and verifying the sender through an official channel to ensure the conversation is legitimate.",
+      "scan_id": "1780199796359-by9082",
+      "verdict": "Suspicious",
+      "risk_score": 50
+    },
+    {
+      "id": "6c41470f-5c36-484f-bcc4-d49fb669da1e",
+      "created_at": "2026-05-31T03:56:49.598Z",
+      "question": "I already clicked. What should I do now?",
+      "answer": "Since you've already clicked, proceed with caution. The scan result indicates a medium risk level of 50%, and the verdict is suspicious, but it also mentions that the message appears to be harmless. To be safe, verify the sender through an official channel to confirm their identity and ensure you're not at risk. Monitor your account and device for any unusual activity, and consider taking additional security measures if you notice anything suspicious.",
+      "scan_id": "1780199796359-by9082",
+      "verdict": "Suspicious",
+      "risk_score": 50
+    },
+    {
+      "id": "a9e62a72-e281-45b3-b4cc-a6fbb8b0f66b",
+      "created_at": "2026-04-29T02:18:40.659Z",
+      "question": "I already clicked. What should I do now?",
+      "answer": "Since the scan result indicated a low risk level of 8%, the link was initially considered relatively safe. However, it's still important to exercise caution. Given that you've already clicked the link, monitor your device for any suspicious activity, such as unexpected pop-ups or slow performance. Keep an eye on your accounts and credit reports for any potential fraud. It's also a good idea to run a virus scan on your device to ensure you haven't inadvertently downloaded any malware. If you notice anything unusual, consider changing your passwords and reaching out to your bank or relevant authorities for further guidance.",
+      "scan_id": "1777429107565",
+      "verdict": "Safe",
+      "risk_score": 8
+    }
+  ],
+  "shield_events": []
+}

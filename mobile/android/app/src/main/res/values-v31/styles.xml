@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Android 12+ masks windowSplashScreenAnimatedIcon to a circle. Use the full splash
+       art only on windowSplashScreenBackground; animated icon is transparent so no circle. -->
+  <style name="Theme.App.SplashScreen" parent="AppTheme">
+    <item name="android:windowBackground">@drawable/ic_launcher_background</item>
+    <item name="android:statusBarColor">@color/splashscreen_background</item>
+    <item name="android:navigationBarColor">@color/splashscreen_background</item>
+    <item name="android:windowSplashScreenBackground">@drawable/ic_launcher_background</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_animated_icon_invisible</item>
+    <item name="android:windowSplashScreenAnimationDuration">0</item>
+  </style>
+</resources>

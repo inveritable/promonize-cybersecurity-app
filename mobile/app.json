@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Promonize",
+    "slug": "promonize-mobile",
+    "scheme": "promonize",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.svg",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-centered.png",
+      "backgroundColor": "#0C1212"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.promonize.mobile",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "icon": "./assets/logo.svg"
+    },
+    "android": {
+      "package": "com.promonize.mobile",
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "READ_SMS",
+        "RECEIVE_SMS",
+        "READ_CALL_LOG",
+        "READ_PHONE_STATE",
+        "POST_NOTIFICATIONS",
+        "SYSTEM_ALERT_WINDOW",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_DATA_SYNC"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
+              "scheme": "https"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.svg",
+        "backgroundColor": "#000000"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.svg"
+    },
+    "plugins": ["expo-font", "expo-notifications", "expo-splash-screen", "expo-web-browser"],
+    "extra": {
+      "eas": {
+        "projectId": "f65027d9-067a-48cb-957a-b70200f94a58"
+      }
+    },
+    "owner": "inveritable"
+  }
+}

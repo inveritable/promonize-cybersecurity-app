@@ -1,0 +1,56 @@
+// server.js
+
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import billingRoute from "./routes/billing.js";
+import scanRoute from "./routes/scan.js";
+import shieldRoute from "./routes/shield.js";
+import v1Route from "./routes/v1.js";
+import { checkPostgresHealth } from "./services/postgres.js";
+
+dotenv.config();
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/scan", scanRoute);
+app.use("/shield", shieldRoute);
+app.use("/api/v1", v1Route);
+app.use("/billing", billingRoute);
+
+app.get("/", (req, res) => {
+  res.send("Promonize backend running");
+});
+
+app.get("/health/db", async (req, res) => {
+  try {
+    const result = await checkPostgresHealth();
+    if (!result.ok) {
+      return res.status(503).json({ ok: false, reason: result.reason });
+    }
+
+    return res.status(200).json({ ok: true, latencyMs: result.latencyMs });
+  } catch (error) {
+    console.error("DB health check failed:", error);
+    return res.status(503).json({ ok: false, reason: "Database unreachable" });
+  }
+});
+
+const port = Number(process.env.PORT) || 3001;
+const server = app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
+
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(
+      `Port ${port} is already in use. Stop the other process or set PORT in .env (e.g. PORT=3001).`
+    );
+  } else {
+    console.error(err);
+  }
+  process.exit(1);
+});

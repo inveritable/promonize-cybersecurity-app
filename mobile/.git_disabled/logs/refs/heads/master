@@ -1,0 +1,9 @@
+0000000000000000000000000000000000000000 aac9a328aa569c5f6eb1cdb9cff4483e8be17881 Promonize Dev <dev@local> 1777879869 -0400	commit (initial): chore(ui): baseline before refresh v1 (rollback point)
+aac9a328aa569c5f6eb1cdb9cff4483e8be17881 7b8f90654e6cd2f48a3d2fcf1815cd767a2a97e9 Promonize Dev <dev@local> 1777880183 -0400	commit: feat(ui): refresh v1 — tokens, layout, nav, calmer motion
+7b8f90654e6cd2f48a3d2fcf1815cd767a2a97e9 724cf57f7440baaea07f052d3716e9382ace581e Promonize Dev <dev@local> 1777880912 -0400	commit: feat(ui): ux v2 — plain results, reduce motion, haptics, History empty, Settings sections
+724cf57f7440baaea07f052d3716e9382ace581e b4e212ea441ba6f20ab33086a128ae8104e55c55 Promonize Dev <dev@local> 1777942124 -0400	commit: chore: rollback point before home UX redesign
+b4e212ea441ba6f20ab33086a128ae8104e55c55 647061d4bc5f578d17cf8579b4257001f8295adc Promonize Dev <dev@local> 1777942210 -0400	commit: feat(home): calmer status hero, unified scan, recent scans UX
+647061d4bc5f578d17cf8579b4257001f8295adc f08e000410feaccf4eacb7358fd9e95dd25f395e Promonize Dev <dev@local> 1777942907 -0400	commit: feat(live-protection): onboarding flow, detections log, settings monitors
+f08e000410feaccf4eacb7358fd9e95dd25f395e c82f361e30da7c20fbc126f6ac3e9be8d4ce5678 Promonize Dev <dev@local> 1777954085 -0400	commit: fix(android): multidex for MainApplication so debug APK launches
+c82f361e30da7c20fbc126f6ac3e9be8d4ce5678 ca749cf438cd4535d2bc6af4ad3c397dd2cff8b5 Promonize Dev <dev@local> 1777957788 -0400	commit: chore: rollback point before dashboard redesign
+ca749cf438cd4535d2bc6af4ad3c397dd2cff8b5 74391c913c1d6cd5785be775ee2cfbc4d53aa681 Promonize Dev <dev@local> 1777957996 -0400	commit: feat(ui): apply sketch-based dashboard and align tab screens

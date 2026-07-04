@@ -1,0 +1,7 @@
+<resources>
+  <string name="app_name">Promonize</string>
+  <string name="expo_splash_screen_resize_mode" translatable="false">contain</string>
+  <string name="expo_splash_screen_status_bar_translucent" translatable="false">false</string>
+  <string name="promonize_accessibility_description">Lets Promonize warn you about scams and risky links across other apps before you tap. Promonize never sells your data and only acts on risky patterns.</string>
+  <string name="promonize_accessibility_summary">Pre-action scam protection across apps</string>
+</resources>

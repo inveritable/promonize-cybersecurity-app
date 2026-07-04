@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security — Promonize</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="Promonize" class="logo__img" />Promonize</a>
+    </div>
+  </header>
+  <main id="main" class="legal-page">
+    <div class="container">
+      <h1>Security</h1>
+      <p class="legal-meta">Last updated: July 2026</p>
+      <section class="legal-section"><h2>Defense in depth</h2><p>Promonize combines on-device heuristics, optional cloud AI analysis, and Android live-protection hooks. Layers work together to reduce risk before you act.</p></section>
+      <section class="legal-section"><h2>On-device processing</h2><p>Where possible, message and link signals are scored on your phone first. Cloud analysis is used when you request deeper scans or when live protection escalates ambiguous events.</p></section>
+      <section class="legal-section"><h2>Authentication</h2><p>Sign-in is handled by Supabase Auth. Entitlements are read from the server — clients cannot grant themselves premium access.</p></section>
+      <section class="legal-section"><h2>Permissions</h2><p>Live protection requests only the permissions needed for features you enable. Revoke any permission in system settings at any time.</p></section>
+      <section class="legal-section"><h2>Data in transit</h2><p>API traffic uses HTTPS. Do not use Promonize on networks you do not trust for sensitive scans.</p></section>
+      <section class="legal-section"><h2>Reporting issues</h2><p>If you believe you found a security vulnerability, email security@promonize.app with steps to reproduce. Do not disclose publicly until we acknowledge receipt.</p></section>
+      <p class="legal-contact">Contact: <a href="mailto:security@promonize.app">security@promonize.app</a></p>
+    </div>
+  </main>
+</body>
+</html>

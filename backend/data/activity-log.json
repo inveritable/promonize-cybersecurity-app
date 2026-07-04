@@ -1,0 +1,42 @@
+{
+  "scans": [
+    {
+      "id": "e530ee1f-2530-4ec9-b6fc-d24a68ba9d73",
+      "createdAt": "2026-04-22T03:10:59.872Z",
+      "inputText": "Send me money here",
+      "scanType": "text",
+      "risk_score": 9,
+      "verdict": "Scam",
+      "reasons": [
+        "Direct request for money",
+        "Lack of context or explanation",
+        "Generic and potentially impersonal message"
+      ],
+      "advice": "Do not respond or send money, as this message has a high likelihood of being a scam"
+    },
+    {
+      "id": "1334d6f0-4e7f-444d-b1f9-db183c8c0163",
+      "createdAt": "2026-04-21T07:11:50.480Z",
+      "inputText": "send money here",
+      "scanType": "text",
+      "risk_score": 1,
+      "verdict": "Scam",
+      "reasons": [
+        "Direct request for money",
+        "Lack of context or legitimacy"
+      ],
+      "advice": "Do not respond or send money, report the message as a potential scam"
+    }
+  ],
+  "assistant": [
+    {
+      "id": "58cfac75-4705-431a-b856-a5224ff168a1",
+      "createdAt": "2026-04-22T03:11:33.504Z",
+      "question": "Can you check if the message is safe",
+      "answer": "The scan result shows that the message has a low risk level of 9%, but it's still classified as a scam. The reasons for this verdict are that the message directly asks for money without providing any context or explanation, and it appears to be a generic and impersonal message. I would recommend not sending money, as this message has a high likelihood of being a scam. It's best to verify the sender's identity before taking any action.",
+      "scanId": "1776827458884",
+      "verdict": "Scam",
+      "risk_score": 9
+    }
+  ]
+}

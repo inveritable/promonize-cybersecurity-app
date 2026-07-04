@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="description" content="Promonize — AI defence against scams, fraud, and digital threats. Real-time protection for Android and iOS." />
+  <title>Promonize — AI Defence Against Scams, Fraud & Digital Threats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#"><img src="img/logo.svg" alt="Promonize" class="logo__img" />Promonize</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Plans</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--sm btn--ghost" href="#download">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <h1>Your Defense Against Scams, Fraud, and Digital Threats.</h1>
+          <p class="hero-social-proof">Blocked <strong>12,000+</strong> suspicious links and messages this week</p>
+          <p class="lede">
+            Promonize intercepts scam texts, flags malicious links before you tap, and screens calls in real time. It's like having a security team inside your phone.
+          </p>
+          <div class="hero-cta" id="download">
+            <a class="btn btn--primary" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 8.5 12 14l-5.5-5.5"/><path d="M12 2v12"/><path d="M6 18h12"/></svg>
+              Download for Android
+            </a>
+            <a class="btn btn--secondary" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              Download for iOS
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-demo" aria-hidden="true">
+
+                <!-- App header -->
+                <div class="demo-app-header">
+                  <img src="img/logo.svg" alt="" class="demo-app-logo" />
+                  <span class="demo-app-name">Promonize</span>
+                </div>
+
+                <!-- SMS thread style -->
+                <div class="sms-thread">
+
+                  <!-- Previous scam texts (grayed) -->
+                  <div class="sms-group">
+                    <div class="sms-label">Messages</div>
+
+                    <div class="sms-item sms-item--blocked">
+                      <div class="sms-icon">🚫</div>
+                      <div class="sms-body">
+                        <div class="sms-sender">Scam Call Blocked</div>
+                        <div class="sms-preview">IRS impersonation — auto-blocked</div>
+                      </div>
+                    </div>
+
+                    <div class="sms-item sms-item--blocked">
+                      <div class="sms-icon">🔗</div>
+                      <div class="sms-body">
+                        <div class="sms-sender">Malicious Link Blocked</div>
+                        <div class="sms-preview">Fake login URL — link disabled</div>
+                      </div>
+                    </div>
+
+                    <div class="sms-item sms-item--blocked">
+                      <div class="sms-icon">💬</div>
+                      <div class="sms-body">
+                        <div class="sms-sender">Suspicious Message Analyzed</div>
+                        <div class="sms-preview">"Your account has been compromised" — scam pattern</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Divider + "Now" indicator -->
+                  <div class="sms-divider">
+                    <span class="sms-divider-line"></span>
+                    <span class="sms-divider-label">LIVE INTERCEPTION</span>
+                    <span class="sms-divider-line"></span>
+                  </div>
+
+                  <!-- Current interception moment -->
+                  <div class="sms-interception">
+                    <div class="sms-interception-header">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <span>Promonize AI Alert</span>
+                    </div>
+
+                    <div class="sms-bubble sms-bubble--received">
+                      <div class="sms-bubble-sender">Unknown</div>
+                      <div class="sms-bubble-text">
+                        Your package delivery failed. Click here to reschedule:<br />
+                        <span class="sms-link">track-package-login.com</span>
+                      </div>
+                      <div class="sms-bubble-time">Just now</div>
+                    </div>
+
+                    <div class="sms-warning">
+                      <div class="sms-warning-row">
+                        <span class="sms-warning-label">Threat</span>
+                        <span class="sms-warning-value">Phishing</span>
+                      </div>
+                      <div class="sms-warning-row">
+                        <span class="sms-warning-label">Pattern</span>
+                        <span class="sms-warning-value">Fake delivery notification</span>
+                      </div>
+                      <div class="sms-warning-row">
+                        <span class="sms-warning-label">Risk Score</span>
+                        <span class="sms-warning-score">92%</span>
+                      </div>
+                      <div class="sms-warning-action">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Threat neutralized — link disabled</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Bottom bar -->
+                <div class="demo-bottom-bar">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  <span>Ask AI — Paste a message or link for analysis</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating cards around phone -->
+          <div class="float-card float-card--left">
+            <div class="float-card-header">
+              <span class="float-card-badge float-card-badge--danger"></span>
+              Scam Call Detected
+            </div>
+            <div class="float-card-body">
+              <span class="float-card-label">IRS impersonation</span>
+              <span class="float-card-status">Status: Blocked</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card--bottom-left">
+            <div class="float-card-header">
+              <span class="float-card-badge float-card-badge--warning"></span>
+              Malicious Link Blocked
+            </div>
+            <div class="float-card-body">
+              <span class="float-card-label">Fake login URL</span>
+              <span class="float-card-status">Status: Blocked</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card--right">
+            <div class="float-card-header">
+              <span class="float-card-badge float-card-badge--info"></span>
+              Suspicious Message
+            </div>
+            <div class="float-card-body">
+              <span class="float-card-label">"Your parcel delivery failed"</span>
+              <span class="float-card-status">AI Analysis: Likely a scam</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip reveal">
+      <div class="container trust-inner">
+        <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> No ads inside the security dashboard</span>
+        <span class="trust-dot" aria-hidden="true"></span>
+        <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> On-device analysis where possible</span>
+        <span class="trust-dot" aria-hidden="true"></span>
+        <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Clear permissions, always</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section features">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">Features</span>
+          <h2>Four layers of <span class="gradient-text">real-time protection</span></h2>
+          <p>Each threat surface gets its own defense. No setup required.</p>
+        </header>
+        <ul class="feature-grid">
+          <li class="feature-card reveal" style="--reveal-delay: 0.1s">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Scam text interception</h3>
+            <p>AI analyzes every incoming SMS for phishing, impersonation, and fraud patterns before you ever see it.</p>
+          </li>
+          <li class="feature-card reveal" style="--reveal-delay: 0.2s">
+            <div class="feature-icon feature-icon--purple" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>Link threat scanner</h3>
+            <p>Every URL you receive — in messages, emails, or apps — is checked against known and emerging threat databases.</p>
+          </li>
+          <li class="feature-card reveal" style="--reveal-delay: 0.3s">
+            <div class="feature-icon feature-icon--pink" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Call screening</h3>
+            <p>Real-time caller reputation checks so you never waste time on spam, robocalls, or phone scams again.</p>
+          </li>
+          <li class="feature-card reveal" style="--reveal-delay: 0.4s">
+            <div class="feature-icon feature-icon--yellow" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>AI conversation guard</h3>
+            <p>Paste any suspicious message into Promonize and get an instant fraud risk assessment — no waiting, no guesswork.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how" class="section how">
+      <div class="container how-grid">
+        <div class="reveal">
+          <header class="section-head section-head--left">
+            <span class="section-tag">How it works</span>
+            <h2>Install. Grant. Forget.</h2>
+            <p>Promonize runs silently in the background. You only hear from it when there's a real threat.</p>
+          </header>
+          <ol class="steps">
+            <li class="step-card reveal" style="--reveal-delay: 0.1s">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Install & sign in</h3>
+                <p>A 30-second setup. No credit card. No personal data required beyond an email.</p>
+              </div>
+            </li>
+            <li class="step-card reveal" style="--reveal-delay: 0.2s">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Grant permissions</h3>
+                <p>We explain each permission in plain English. SMS access, call screening — toggle what you're comfortable with.</p>
+              </div>
+            </li>
+            <li class="step-card reveal" style="--reveal-delay: 0.3s">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Live protection</h3>
+                <p>Promonize monitors messages, calls, and links automatically. Alerts appear only when a threat is confirmed.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <aside class="how-panel reveal" style="--reveal-delay: 0.15s" aria-label="Highlights">
+          <h3 class="how-panel-title">Built for real life</h3>
+          <ul class="how-list">
+            <li>
+              <svg class="how-list-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Minimal battery impact
+            </li>
+            <li>
+              <svg class="how-list-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Respects Do Not Disturb
+            </li>
+            <li>
+              <svg class="how-list-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Family plan ready <span class="badge">Soon</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section pricing">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">Pricing</span>
+          <h2>Simple plans. <span class="gradient-text">Powerful protection.</span></h2>
+          <p>Start free. Upgrade when you want advanced network and identity tools.</p>
+        </header>
+        <div class="pricing-grid">
+          <article class="price-card reveal" style="--reveal-delay: 0.1s">
+            <h3>Free</h3>
+            <p class="price"><span class="price-amount">$0</span><span class="price-period">/mo</span></p>
+            <ul>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                SMS scam detection
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Link threat scanning
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Community support
+              </li>
+            </ul>
+            <a class="btn btn--secondary btn--block" href="#download">Get started</a>
+          </article>
+          <article class="price-card price-card--featured reveal" style="--reveal-delay: 0.2s">
+            <p class="price-badge">Most popular</p>
+            <h3>Premium</h3>
+            <p class="price"><span class="price-amount">$9.99</span><span class="price-period">/mo</span></p>
+            <p class="price-yearly">or $69.99/yr — save 42%</p>
+            <ul>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Everything in Free
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Call screening
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                AI message analysis
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Breach alerts
+              </li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="#download">Try Premium</a>
+          </article>
+          <article class="price-card reveal" style="--reveal-delay: 0.3s">
+            <h3>Family</h3>
+            <p class="price"><span class="price-amount">$19.99</span><span class="price-period">/mo</span></p>
+            <p class="price-yearly">or $149.99/yr — save 37%</p>
+            <ul>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Up to 3 people
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Shared dashboard
+              </li>
+              <li>
+                <svg class="price-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Priority support
+              </li>
+            </ul>
+            <a class="btn btn--secondary btn--block" href="#download">Join waitlist</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section testimonials">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">Testimonials</span>
+          <h2>What our <span class="gradient-text">users say</span></h2>
+          <p>Real feedback from people who use Promonize every day.</p>
+        </header>
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card reveal" style="--reveal-delay: 0.1s">
+            <div class="testimonial-stars" aria-label="5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p>"My mom almost fell for the 'I broke my phone' text. Promonize flagged it before she could reply. Worth the download alone."</p>
+            <footer class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">DJ</div>
+              <div>
+                <cite>David J.</cite>
+                <span>Android user, 2+ years</span>
+              </div>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card reveal" style="--reveal-delay: 0.2s">
+            <div class="testimonial-stars" aria-label="5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p>"I get spam calls daily. Promonize blocked three in the first hour. The caller ID alone is worth the Premium plan."</p>
+            <footer class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">MK</div>
+              <div>
+                <cite>Mia K.</cite>
+                <span>iOS user, Plus subscriber</span>
+              </div>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card reveal" style="--reveal-delay: 0.3s">
+            <div class="testimonial-stars" aria-label="5 stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p>"The Family plan dashboard shows me what threats my kids' phones have blocked. It's the only peace of mind I've found that doesn't require nagging them."</p>
+            <footer class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">AL</div>
+              <div>
+                <cite>Amanda L.</cite>
+                <span>Family plan user</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq">
+      <div class="container container--narrow">
+        <header class="section-head reveal">
+          <span class="section-tag">FAQ</span>
+          <h2>Have <span class="gradient-text">questions?</span></h2>
+          <p>We've got answers. Here's what people usually ask us.</p>
+        </header>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Does Promonize read my personal messages?</summary>
+            <p>Yes, to scan for threats — but analysis happens on-device whenever possible. We do not store or sell your message content. Your privacy is the foundation of the product.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will this drain my battery?</summary>
+            <p>Promonize uses efficient background processing windows. Most users report less than 2% additional battery usage per day. You can also set a battery-saver mode.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is this a VPN?</summary>
+            <p>No. Promonize is an AI-powered threat detection app. Some advanced features use secure tunnel technology, but we are not a geo-unblocking or anonymizing service.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use it on multiple devices?</summary>
+            <p>Absolutely. The Free and Premium plans cover your device, and the Family plan covers up to 3 people under a single subscription.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="section cta-band">
+      <div class="container cta-inner">
+        <div class="reveal">
+          <h2>Ready to try <span class="gradient-text" style="-webkit-text-fill-color: rgba(255,255,255,0.9);">Promonize?</span></h2>
+          <p>Download the app and see the difference for yourself.</p>
+        </div>
+        <div class="hero-cta reveal">
+          <a class="btn btn--primary" href="#">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 8.5 12 14l-5.5-5.5"/><path d="M12 2v12"/><path d="M6 18h12"/></svg>
+            Google Play
+          </a>
+          <a class="btn btn--secondary" href="#">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            App Store
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo logo--footer" href="#"><img src="img/logo.svg" alt="Promonize" class="logo__img" />Promonize</a>
+        <p class="footer-tag">Mobile security for people who hate bloat.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="#" aria-label="Discord">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-nav-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#how">How it works</a>
+          <a href="#download">Download</a>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="security.html">Security</a>
+        </div>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> Promonize. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
