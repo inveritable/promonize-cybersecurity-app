@@ -11,6 +11,7 @@ const REQUIRED_TABLES = [
   "entitlements",
   "households",
   "household_members",
+  "assistant_usage_daily",
 ];
 
 const REQUIRED_FUNCTIONS = [

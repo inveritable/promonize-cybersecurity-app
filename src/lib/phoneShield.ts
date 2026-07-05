@@ -1,6 +1,6 @@
 import { Linking, PermissionsAndroid, Platform } from "react-native";
 import { API_BASE_URL } from "./analysis";
-import { supabase } from "./supabase";
+import { apiAuthHeaders } from "./apiAuth";
 import { nativeAllowlistPayload, nativeGetAllowlist, nativeGetProtectionState, nativeRemoveAllowlist } from "./phoneShieldNative";
 import { recordTelemetry } from "./shieldTelemetry";
 import {
@@ -362,7 +362,7 @@ export async function flushShieldEvents() {
 
   const response = await fetch(`${API_BASE_URL}/shield/events`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await apiAuthHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ contractVersion: 1, events: payload }),
   });
 
@@ -374,15 +374,7 @@ export async function flushShieldEvents() {
 }
 
 async function shieldAuthHeaders(): Promise<Record<string, string>> {
-  const headers: Record<string, string> = {};
-  try {
-    const session = supabase ? (await supabase.auth.getSession()).data.session : null;
-    const token = session?.access_token;
-    if (token) headers.Authorization = `Bearer ${token}`;
-  } catch {
-    /* best-effort */
-  }
-  return headers;
+  return apiAuthHeaders();
 }
 
 export async function fetchShieldStatus(): Promise<ShieldStatus> {
@@ -402,7 +394,9 @@ export async function fetchShieldStatus(): Promise<ShieldStatus> {
 }
 
 export async function fetchShieldEvents(limit = 25): Promise<ShieldEvent[]> {
-  const response = await fetch(`${API_BASE_URL}/shield/events?limit=${Math.max(1, Math.min(100, limit))}`);
+  const response = await fetch(`${API_BASE_URL}/shield/events?limit=${Math.max(1, Math.min(100, limit))}`, {
+    headers: await shieldAuthHeaders(),
+  });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(payload?.error || "Failed to load shield events");
@@ -421,7 +415,7 @@ export async function fetchShieldEvents(limit = 25): Promise<ShieldEvent[]> {
 export async function scanSmsMessage(text: string, sender: string) {
   const response = await fetch(`${API_BASE_URL}/scan/sms`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await apiAuthHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ text, sender, eventType: "sms" }),
   });
   const payload = await response.json().catch(() => ({}));
@@ -432,7 +426,7 @@ export async function scanSmsMessage(text: string, sender: string) {
 export async function scanIncomingCall(phoneNumber: string, transcript = "") {
   const response = await fetch(`${API_BASE_URL}/scan/call`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await apiAuthHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ phoneNumber, text: transcript, eventType: "call" }),
   });
   const payload = await response.json().catch(() => ({}));
@@ -519,7 +513,7 @@ export async function precheckUrl(url: string, options: PrecheckOptions = {}): P
   try {
     const response = await fetch(`${API_BASE_URL}/scan/url/precheck`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: await apiAuthHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({ url: expanded, contractVersion: 1 }),
       signal: controller.signal,
     });

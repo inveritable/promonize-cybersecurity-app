@@ -12,7 +12,7 @@ Related: [DEV_PLAN_TO_PHASE4.md](./DEV_PLAN_TO_PHASE4.md)
 
 | Area | Verdict |
 |------|---------|
-| Manual scan + Assistant | **Real** (needs backend + Groq) |
+| Manual scan + Assistant | **Real** (needs backend + Groq + signed-in user) |
 | Supabase auth + cloud history | **Real** (needs Supabase + SQL schemas) |
 | Android live protection (on-device) | **Real** (native build + permissions + call screening) |
 | Android cloud re-scoring | **Real** (`POST /shield/events/sync` + live `/scan/sms` / `/scan/call`) |
@@ -28,14 +28,40 @@ Related: [DEV_PLAN_TO_PHASE4.md](./DEV_PLAN_TO_PHASE4.md)
 
 | Feature | Implementation | Prerequisites |
 |---------|----------------|---------------|
-| Text scan | `POST /scan/text` → Groq | Backend running, `GROQ_API_KEY`, `EXPO_PUBLIC_API_BASE_URL` |
+| Text scan | `POST /scan/text` → Groq | Backend running, `GROQ_API_KEY`, Supabase JWT, `EXPO_PUBLIC_API_BASE_URL` |
 | Link scan | `POST /scan/link` → Groq | Same |
 | Assistant follow-up | `POST /scan/assistant` → Groq | Same + prior scan context |
 | General Assistant chat | `POST /scan/chat` → Groq | Same |
 | Local scan history | AsyncStorage (`src/lib/analysis.ts`) | Always works offline |
 | Psychology / tactic chips | Backend `psychologyTactics.js` + client `scamTactics.ts` + local regex | Scan must succeed |
 
-**Key files:** `src/screens/HomeScreen.tsx`, `AssistantScreen.tsx`, `backend/services/aiService.js`, `backend/controllers/scanControllers.js`
+**Key files:** `src/screens/HomeScreen.tsx`, `AssistantScreen.tsx`, `backend/services/aiService.js`, `backend/controllers/scanControllers.js`, `backend/middleware/requireAuth.js`, `src/lib/apiAuth.ts`
+
+### API authentication (July 2026)
+
+| Route prefix | Auth | Notes |
+|--------------|------|-------|
+| `/scan/*` | Supabase JWT (`Authorization: Bearer`) | Scans, chat, history, shield ingest |
+| `/shield/*` | Same | Events, status, flags, native sync |
+| `/api/v1/*` | Same | Reports + v1 scan aliases |
+| `/billing/*` | Webhook secret only | RevenueCat server-to-server |
+| `/health/db` | None | Infra probe |
+
+Mobile sends the session token via `apiAuthHeaders()`; native shield services receive it through `shieldRolloutController` → `PhoneShieldModule.setRuntimeConfig`.
+
+Set `SUPABASE_URL` + `SUPABASE_ANON_KEY` on the backend (Railway). Use the JWT anon key (`eyJ…`), not the publishable `sb_publishable_` key. Local dev escape hatch: `API_AUTH_DISABLED=true` (never in production).
+
+### Assistant daily quota (July 2026)
+
+| Endpoint | Limit | Notes |
+|----------|-------|-------|
+| `POST /scan/assistant` | 50 messages / user / UTC day (default) | Configurable via `ASSISTANT_DAILY_QUOTA` |
+| `POST /scan/chat` | Same | Returns **429** + `ASSISTANT_DAILY_QUOTA` when exceeded |
+| `POST /api/v1/chat` | Same | |
+
+Counts stored in Postgres `assistant_usage_daily` when `DATABASE_URL` is set; in-memory fallback for local dev. Scans (`/scan/text`, `/link`, etc.) are **not** quota-limited — only conversational assistant endpoints.
+
+Deploy SQL: `backend/db/assistant_usage_schema.sql`. Disable for testing: `ASSISTANT_QUOTA_DISABLED=true`.
 
 ---
 
@@ -104,7 +130,7 @@ When the app **is open**, SMS and call events also flow through cloud AI via `sr
 | **Home upgrade modal** | Mentions “simulated checkout” when billing unavailable |
 | **Demo live-detection row** | UI still supports legacy `kind: "demo"` rows in feed; onboarding copy fixed — no longer promises a demo event |
 | **Incident Protection** | Premium feature: 6 recovery playbooks with checklists + copy-to-clipboard dispute templates (`IncidentProtectionScreen`) |
-| **Backend `/scan/history`** | Legacy global JSON file — **mobile ignores it when Supabase is configured**; Supabase `scan_history` is user-scoped |
+| **Backend `/scan/history`** | User-scoped when JWT is sent; legacy JSON rows without `user_id` are hidden from authenticated users |
 | **Manipulation signal chips** | Local regex heuristics, not Groq |
 | **Safety score on Home** | Computed locally from permissions + live protection + scan history — not from an API |
 | **iOS Share Extension** | Deep link only (`promonize://review`) — no native Share Extension binary |
@@ -129,7 +155,7 @@ When the app **is open**, SMS and call events also flow through cloud AI via `sr
 |--------------|---------------|-------|
 | `/scan/text`, `/link`, `/assistant`, `/chat` | ✅ | Primary AI path |
 | `/scan/sms`, `/call`, `/url/precheck` | ✅ | Shield + URL guard |
-| `/scan/history` (+ DELETE) | ✅ | Global JSON — not user-scoped |
+| **`/scan/history`** (+ DELETE) | ✅ | User-scoped when JWT present (JSON store + Supabase) |
 | `/shield/events`, `/status`, `/flags` | ✅ | JS shield sync + tuning |
 | **`/shield/events/sync`** | ✅ | Native batch cloud escalation |
 | `/api/v1/*` | ✅ exists | Mobile never calls |
@@ -149,7 +175,6 @@ Duplicate shield routes also exist under `/scan/events` and `/scan/status` — m
 3. ~~**Deploy Supabase SQL**~~ — **Done** (verified July 2026 via `backend/scripts/check-supabase-schemas.mjs`: `scan_history`, `entitlements`, `households`, household RPCs, RLS)
 4. **Host backend publicly** — not localhost (scans, webhooks, shield sync from physical devices)
 5. ~~**Privacy Policy + Terms + Security**~~ — **Done** (in-app screens + `promonize-site/privacy.html`, `terms.html`, `security.html`)
-
 ### P1 — Product completeness
 
 6. ~~**Remove or fix “demo event” copy**~~ — **Done** (onboarding confirmation describes live feed alerts, not demo events)
@@ -228,6 +253,11 @@ EXPO_PUBLIC_REVENUECAT_ANDROID_KEY=            # use test_ key until Play Consol
 PORT=3001
 GROQ_API_KEY=
 DATABASE_URL=                    # Postgres: entitlements webhook, optional shield_events
+SUPABASE_URL=                    # Same project as mobile
+SUPABASE_ANON_KEY=               # JWT anon key (eyJ…), required for /scan /shield /api/v1 auth
+# API_AUTH_DISABLED=true         # local dev only — skips JWT check
+ASSISTANT_DAILY_QUOTA=50         # assistant/chat messages per user per UTC day
+# ASSISTANT_QUOTA_DISABLED=true  # local dev only — skips daily quota
 REVENUECAT_WEBHOOK_AUTH=
 REVENUECAT_SECRET_API_KEY=
 
@@ -258,7 +288,7 @@ From `docs/DEV_PLAN_TO_PHASE4.md`:
 
 | Feature | Real API? | Fallback / local | Platform | Key env vars |
 |---------|-----------|------------------|----------|--------------|
-| Text/link scan | Groq via backend | Fails if no backend | Both | `GROQ_API_KEY`, `EXPO_PUBLIC_API_BASE_URL` |
+| Text/link scan | Groq via backend | Fails if no backend or 401 without sign-in | Both | `GROQ_API_KEY`, Supabase JWT, `EXPO_PUBLIC_API_BASE_URL` |
 | Assistant Q&A | Groq | Error message | Both | Same |
 | Scan history | Supabase + optional backend JSON | AsyncStorage | Both | Supabase vars |
 | Billing | RevenueCat + webhook → Postgres | AsyncStorage (dev only) | Both | `EXPO_PUBLIC_REVENUECAT_*` |

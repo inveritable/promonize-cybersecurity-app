@@ -70,24 +70,36 @@ export async function insertScanHistory(entry) {
   return saved;
 }
 
-export async function listScanHistory(limit = 50) {
+export async function listScanHistory(limit = 50, userId = null) {
   const store = await ensureStore();
   const bounded = Math.max(1, Math.min(200, Number(limit) || 50));
-  return store.scan_history.slice(0, bounded);
+  let items = store.scan_history;
+  if (userId) {
+    items = items.filter((item) => item.user_id === userId);
+  }
+  return items.slice(0, bounded);
 }
 
-export async function deleteScanHistoryItem(id) {
+export async function deleteScanHistoryItem(id, userId = null) {
   const store = await ensureStore();
-  const next = store.scan_history.filter((item) => item.id !== id);
-  const removed = next.length !== store.scan_history.length;
-  store.scan_history = next;
+  const before = store.scan_history.length;
+  store.scan_history = store.scan_history.filter((item) => {
+    if (item.id !== id) return true;
+    if (userId && item.user_id !== userId) return true;
+    return false;
+  });
+  const removed = store.scan_history.length !== before;
   await writeStore(store);
   return removed;
 }
 
-export async function clearScanHistory() {
+export async function clearScanHistory(userId = null) {
   const store = await ensureStore();
-  store.scan_history = [];
+  if (userId) {
+    store.scan_history = store.scan_history.filter((item) => item.user_id !== userId);
+  } else {
+    store.scan_history = [];
+  }
   await writeStore(store);
 }
 

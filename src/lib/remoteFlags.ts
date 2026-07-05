@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "./analysis";
+import { apiAuthHeaders } from "./apiAuth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export type RemoteFlags = {
@@ -106,6 +107,7 @@ export async function refreshRemoteFlags(): Promise<RemoteFlags> {
     const clientId = await getOrCreateClientId();
     const response = await fetch(`${API_BASE_URL}/shield/flags?clientId=${encodeURIComponent(clientId)}`, {
       signal: controller.signal,
+      headers: await apiAuthHeaders(),
     });
     if (!response.ok) throw new Error("flags_unavailable");
     const payload = (await response.json()) as Partial<RemoteFlags>;

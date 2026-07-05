@@ -3,6 +3,7 @@ import Constants from "expo-constants";
 import { recordScanCompleted, type ScanSurface } from "./behaviorEvents";
 import { inferScamTactics, parseTacticsFromPayload, type ScamTactic } from "./scamTactics";
 import { supabase } from "./supabase";
+import { apiAuthHeaders } from "./apiAuth";
 
 export type { ScanSurface, ScamTactic };
 
@@ -79,7 +80,7 @@ export async function postJson<T = unknown>(path: string, body: object): Promise
   try {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: await apiAuthHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify(body),
       signal: controller.signal,
     });
@@ -271,7 +272,9 @@ function parseServerHistoryItem(item: any): AnalysisResult {
 export async function loadHistoryFromServer(): Promise<AnalysisResult[]> {
   if (supabase) return [];
   try {
-    const response = await fetch(`${API_BASE_URL}/scan/history`);
+    const response = await fetch(`${API_BASE_URL}/scan/history`, {
+      headers: await apiAuthHeaders(),
+    });
     if (!response.ok) throw new Error("History request failed");
     const payload = await response.json();
     const scans = Array.isArray(payload?.scans) ? payload.scans : [];
@@ -295,7 +298,10 @@ export async function loadHistoryFromSources(): Promise<AnalysisResult[]> {
 export async function deleteHistoryItemFromServer(id: string) {
   if (!supabase) {
     try {
-      const response = await fetch(`${API_BASE_URL}/scan/history/${id}`, { method: "DELETE" });
+      const response = await fetch(`${API_BASE_URL}/scan/history/${id}`, {
+        method: "DELETE",
+        headers: await apiAuthHeaders(),
+      });
       if (!response.ok && response.status !== 404) throw new Error("Delete request failed");
     } catch {
       // Keep local UX smooth even when backend is briefly unreachable.
@@ -307,7 +313,10 @@ export async function deleteHistoryItemFromServer(id: string) {
 export async function clearHistoryOnServer() {
   if (!supabase) {
     try {
-      const response = await fetch(`${API_BASE_URL}/scan/history`, { method: "DELETE" });
+      const response = await fetch(`${API_BASE_URL}/scan/history`, {
+        method: "DELETE",
+        headers: await apiAuthHeaders(),
+      });
       if (!response.ok) throw new Error("Clear request failed");
     } catch {
       // Keep local UX smooth even when backend is briefly unreachable.

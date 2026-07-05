@@ -27,8 +27,15 @@ function activeApiKey(): string {
   return Platform.OS === "ios" ? IOS_KEY : ANDROID_KEY;
 }
 
-/** True when a platform SDK key is present, i.e. real billing is available. */
-export const isRevenueCatConfigured = Boolean(activeApiKey());
+/** RevenueCat crashes release builds initialized with Test Store (`test_`) keys. */
+function billingKeyUsable(key: string): boolean {
+  if (!key) return false;
+  if (!__DEV__ && key.startsWith("test_")) return false;
+  return true;
+}
+
+/** True when real store billing can run on this build (key present + allowed). */
+export const isRevenueCatConfigured = billingKeyUsable(activeApiKey());
 
 let configured = false;
 
@@ -36,7 +43,7 @@ let configured = false;
 export function configureRevenueCat(): boolean {
   if (configured) return true;
   const apiKey = activeApiKey();
-  if (!apiKey) return false;
+  if (!billingKeyUsable(apiKey)) return false;
   Purchases.setLogLevel(LOG_LEVEL.WARN);
   Purchases.configure({ apiKey });
   configured = true;
@@ -57,6 +64,7 @@ export async function identifyRevenueCatUser(userId: string): Promise<void> {
 export async function logOutRevenueCat(): Promise<void> {
   if (!configured) return;
   try {
+    if (await Purchases.isAnonymous()) return;
     await Purchases.logOut();
   } catch {
     // Already anonymous — nothing to do.

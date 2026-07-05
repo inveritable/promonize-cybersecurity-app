@@ -1,4 +1,5 @@
 import express from "express";
+import { checkAssistantQuota } from "../middleware/checkAssistantQuota.js";
 import {
   chatV1,
   clearHistoryV1,
@@ -15,7 +16,7 @@ const router = express.Router();
 router.post("/scan/text", scanTextV1);
 router.post("/scan/link", scanLinkV1);
 router.post("/scan/live", scanLiveV1);
-router.post("/chat", chatV1);
+router.post("/chat", checkAssistantQuota, chatV1);
 
 router.get("/history", getHistoryV1);
 router.delete("/history/:id", deleteHistoryV1);

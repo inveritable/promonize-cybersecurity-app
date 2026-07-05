@@ -11,7 +11,11 @@ import { toLegacyScanResponse } from "../services/responseBuilder.js";
 import { mergeScamFloor } from "../services/scamPatternScore.js";
 import { readShieldEvents, storeShieldEvent, storeShieldEvents } from "../services/shieldStore.js";
 import { getShieldFlags as resolveShieldFlags } from "../services/shieldFlags.js";
-import { extractOptionalUserId, processShieldSyncBatch } from "../services/shieldDeepSync.js";
+import { processShieldSyncBatch } from "../services/shieldDeepSync.js";
+
+function scanOptions(req) {
+  return { userId: req.userId || null };
+}
 
 function createErrorResponse(err, res) {
   console.error(err);
@@ -42,7 +46,7 @@ function withScamPatternFloor(response, text) {
 
 export async function scanText(req, res) {
   try {
-    const result = await executeScanPipeline({ ...req.body, scanType: "text" }, "manual");
+    const result = await executeScanPipeline({ ...req.body, scanType: "text" }, "manual", scanOptions(req));
     if (result.error) return res.status(result.status || 400).json({ error: result.error });
     return res.json(toLegacyScanResponse(result.response));
   } catch (err) {
@@ -52,7 +56,7 @@ export async function scanText(req, res) {
 
 export async function scanLink(req, res) {
   try {
-    const result = await executeScanPipeline({ ...req.body, scanType: "link" }, "manual");
+    const result = await executeScanPipeline({ ...req.body, scanType: "link" }, "manual", scanOptions(req));
     if (result.error) return res.status(result.status || 400).json({ error: result.error });
     return res.json(toLegacyScanResponse(result.response));
   } catch (err) {
@@ -63,7 +67,7 @@ export async function scanLink(req, res) {
 export async function scanSms(req, res) {
   try {
     const text = typeof req.body?.text === "string" ? req.body.text : "";
-    const result = await executeScanPipeline({ ...req.body, eventType: "sms", scanType: "text" }, "phone_shield");
+    const result = await executeScanPipeline({ ...req.body, eventType: "sms", scanType: "text" }, "phone_shield", scanOptions(req));
     if (result.error) return res.status(result.status || 400).json({ error: result.error });
     return res.json(withScamPatternFloor(result.response, text));
   } catch (err) {
@@ -79,6 +83,7 @@ export async function scanCall(req, res) {
     const result = await executeScanPipeline(
       { ...req.body, eventType: "call", scanType: "text", text: syntheticText, phoneNumber },
       "phone_shield",
+      scanOptions(req),
     );
     if (result.error) return res.status(result.status || 400).json({ error: result.error });
     return res.json(withScamPatternFloor(result.response, syntheticText));
@@ -94,7 +99,7 @@ export async function precheckUrl(req, res) {
       return res.status(400).json({ error: "URL is required" });
     }
 
-    const result = await executeScanPipeline({ scanType: "link", text: url, url }, "url_guard");
+    const result = await executeScanPipeline({ scanType: "link", text: url, url }, "url_guard", scanOptions(req));
     if (result.error) return res.status(result.status || 400).json({ error: result.error });
     return res.json(toLegacyScanResponse(result.response));
   } catch (err) {
@@ -162,7 +167,7 @@ export async function assistantChat(req, res) {
 export async function getHistory(req, res) {
   try {
     const limit = Number.parseInt(String(req.query?.limit ?? "50"), 10);
-    const history = await listScanHistory(limit);
+    const history = await listScanHistory(limit, req.userId);
     const scans = history.map((item) => ({
       id: item.id,
       createdAt: item.created_at,
@@ -186,7 +191,7 @@ export async function deleteHistoryItem(req, res) {
       return res.status(400).json({ error: "History item id is required" });
     }
 
-    const removed = await deleteScanHistoryItem(id);
+    const removed = await deleteScanHistoryItem(id, req.userId);
     if (!removed) {
       return res.status(404).json({ error: "History item not found" });
     }
@@ -199,7 +204,7 @@ export async function deleteHistoryItem(req, res) {
 
 export async function clearHistory(req, res) {
   try {
-    await clearScanHistory();
+    await clearScanHistory(req.userId);
     return res.status(204).send();
   } catch (err) {
     return createErrorResponse(err, res);
@@ -213,7 +218,7 @@ export async function ingestShieldEvents(req, res) {
       return res.status(400).json({ error: "events[] is required" });
     }
     const sanitized = events.map((item) => ({
-      user_id: typeof item?.userId === "string" ? item.userId : null,
+      user_id: req.userId,
       type: typeof item?.type === "string" ? item.type : "unknown",
       payload: item?.payload && typeof item.payload === "object" ? item.payload : {},
       risk_score: Number.isFinite(Number(item?.riskScore)) ? Math.max(0, Math.min(100, Number(item.riskScore))) : 0,
@@ -236,7 +241,7 @@ export async function addShieldEvent(req, res) {
     const severity = typeof req.body?.severity === "string" ? req.body.severity : "safe";
     const summary = typeof req.body?.summary === "string" ? req.body.summary : "";
     const saved = await storeShieldEvent({
-      user_id: typeof req.body?.userId === "string" ? req.body.userId : null,
+      user_id: req.userId,
       type,
       payload,
       risk_score: riskScore,
@@ -253,7 +258,7 @@ export async function addShieldEvent(req, res) {
 export async function getShieldEvents(req, res) {
   try {
     const limit = Number.parseInt(String(req.query?.limit ?? "50"), 10);
-    const events = await readShieldEvents(limit);
+    const events = await readShieldEvents(limit, req.userId);
     return res.json({
       events: events.map((item) => ({
         id: item.id,
@@ -280,7 +285,7 @@ export async function syncShieldEvents(req, res) {
       return res.status(400).json({ error: "entries[] exceeds max batch size of 25" });
     }
 
-    const userId = extractOptionalUserId(req);
+    const userId = req.userId;
     const results = await processShieldSyncBatch({
       entries,
       modelHints: req.body?.modelHints && typeof req.body.modelHints === "object" ? req.body.modelHints : {},
@@ -298,7 +303,7 @@ export async function syncShieldEvents(req, res) {
 
 export async function getShieldStatus(req, res) {
   try {
-    const userId = extractOptionalUserId(req);
+    const userId = req.userId;
     const recentEvents = await readShieldEvents(25, userId);
     const suspiciousCount = recentEvents.filter((item) => Number(item.risk_score) >= 30).length;
     const dangerousCount = recentEvents.filter((item) => Number(item.risk_score) >= 70).length;

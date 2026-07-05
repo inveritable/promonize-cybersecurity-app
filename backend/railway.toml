@@ -1,0 +1,9 @@
+# Railway deploy config (set service Root Directory to `backend` in dashboard).
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/health/db"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"

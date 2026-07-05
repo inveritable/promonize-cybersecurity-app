@@ -4,7 +4,8 @@ import { runDetection } from "./detectionEngine.js";
 import { detectPsychologyTactics } from "./psychologyTactics.js";
 import { buildScanResponse } from "./responseBuilder.js";
 
-export async function executeScanPipeline(payload, source = "manual") {
+export async function executeScanPipeline(payload, source = "manual", options = {}) {
+  const userId = typeof options.userId === "string" ? options.userId : null;
   const normalized = normalizeInput(payload);
   if (!normalized.cleanedText && !normalized.primaryLink) {
     return { error: "Text is required", status: 400 };
@@ -19,7 +20,7 @@ export async function executeScanPipeline(payload, source = "manual") {
   });
 
   const record = await insertScanHistory({
-    user_id: null,
+    user_id: userId,
     source,
     scan_type: scanType,
     input_text: normalized.cleanedText,

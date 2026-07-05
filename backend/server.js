@@ -7,6 +7,7 @@ import billingRoute from "./routes/billing.js";
 import scanRoute from "./routes/scan.js";
 import shieldRoute from "./routes/shield.js";
 import v1Route from "./routes/v1.js";
+import { requireAuth } from "./middleware/requireAuth.js";
 import { checkPostgresHealth } from "./services/postgres.js";
 
 dotenv.config();
@@ -16,9 +17,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/scan", scanRoute);
-app.use("/shield", shieldRoute);
-app.use("/api/v1", v1Route);
+app.use("/scan", requireAuth, scanRoute);
+app.use("/shield", requireAuth, shieldRoute);
+app.use("/api/v1", requireAuth, v1Route);
 app.use("/billing", billingRoute);
 
 app.get("/", (req, res) => {

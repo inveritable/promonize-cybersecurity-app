@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Remove inset nudging so the foreground artwork fills and centers correctly. -->
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-     android:drawable="@mipmap/ic_launcher_foreground"
-     android:insetLeft="24dp"
-     android:insetTop="29dp"
-     android:insetRight="24dp"
-     android:insetBottom="19dp" />
+<!-- Foreground PNG is pre-centered in scripts/regenerate-icons.js; no runtime inset. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@mipmap/ic_launcher_foreground"
+    android:gravity="center" />
