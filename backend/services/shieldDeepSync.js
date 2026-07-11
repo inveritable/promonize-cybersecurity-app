@@ -54,7 +54,7 @@ function detectionToCloudVerdict(local, detection) {
   return {
     riskScore: detection.score,
     signals,
-    modelVersion: detection.model || "llama-3.3-70b-versatile",
+    modelVersion: detection.model || "groq/compound",
     confidence: Math.max(0.5, Math.min(0.98, (detection.confidence || 75) / 100)),
     explanation: detection.explanation,
   };

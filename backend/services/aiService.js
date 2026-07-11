@@ -1,5 +1,12 @@
 import Groq from "groq-sdk";
 
+/** Groq default model for scans + assistant. */
+export const DEFAULT_GROQ_MODEL = "groq/compound";
+
+export function resolveGroqModel() {
+  return process.env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;
+}
+
 export class AIResponseFormatError extends Error {
   constructor(message = "AI returned invalid JSON") {
     super(message);
@@ -64,10 +71,19 @@ export async function analyzeText(text, inputType = "text") {
   const prompt = buildPrompt(text, inputType);
 
   const groq = getGroqClient();
-  const response = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
-    messages: [{ role: "user", content: prompt }],
-  });
+  let response;
+  try {
+    response = await groq.chat.completions.create({
+      model: resolveGroqModel(),
+      messages: [{ role: "user", content: prompt }],
+    });
+  } catch (error) {
+    const detail = error?.error?.message || error?.message || "Groq request failed";
+    const wrapped = new Error(detail);
+    wrapped.status = error?.status || error?.statusCode;
+    wrapped.error = error?.error;
+    throw wrapped;
+  }
 
   const content = response.choices?.[0]?.message?.content;
   const parsed = typeof content === "string" ? extractJSON(content) : null;
@@ -99,10 +115,19 @@ User question:
 ${question}
 `;
 
-  const response = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
-    messages: [{ role: "user", content: prompt }],
-  });
+  let response;
+  try {
+    response = await groq.chat.completions.create({
+      model: resolveGroqModel(),
+      messages: [{ role: "user", content: prompt }],
+    });
+  } catch (error) {
+    const detail = error?.error?.message || error?.message || "Groq request failed";
+    const wrapped = new Error(detail);
+    wrapped.status = error?.status || error?.statusCode;
+    wrapped.error = error?.error;
+    throw wrapped;
+  }
 
   const content = response.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) {
@@ -141,10 +166,19 @@ User message:
 ${question}
 `;
 
-  const response = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
-    messages: [{ role: "user", content: prompt }],
-  });
+  let response;
+  try {
+    response = await groq.chat.completions.create({
+      model: resolveGroqModel(),
+      messages: [{ role: "user", content: prompt }],
+    });
+  } catch (error) {
+    const detail = error?.error?.message || error?.message || "Groq request failed";
+    const wrapped = new Error(detail);
+    wrapped.status = error?.status || error?.statusCode;
+    wrapped.error = error?.error;
+    throw wrapped;
+  }
 
   const content = response.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) {

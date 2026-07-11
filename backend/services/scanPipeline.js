@@ -19,25 +19,38 @@ export async function executeScanPipeline(payload, source = "manual", options = 
     phoneNumber: normalized.phoneNumber,
   });
 
-  const record = await insertScanHistory({
-    user_id: userId,
-    source,
-    scan_type: scanType,
-    input_text: normalized.cleanedText,
-    normalized_input: normalized.cleanedText,
-    risk_score: detection.score,
-    risk_label: detection.score >= 70 ? "dangerous" : detection.score >= 30 ? "suspicious" : "safe",
-    verdict: detection.score >= 70 ? "Likely scam" : detection.score >= 30 ? "Suspicious" : "Safe",
-    reasons: detection.reasons,
-    explanation: detection.explanation,
-    recommended_action: detection.score >= 70
-      ? "Do not click links or share information. Block and report the sender."
-      : detection.score >= 30
-        ? "Proceed with caution and verify through an official channel."
-        : "Looks relatively safe, but still verify unknown senders before acting.",
-    model_name: detection.model,
-    latency_ms: detection.latencyMs,
-  });
+  let record;
+  try {
+    record = await insertScanHistory({
+      user_id: userId,
+      source,
+      scan_type: scanType,
+      input_text: normalized.cleanedText,
+      normalized_input: normalized.cleanedText,
+      risk_score: detection.score,
+      risk_label: detection.score >= 70 ? "dangerous" : detection.score >= 30 ? "suspicious" : "safe",
+      verdict: detection.score >= 70 ? "Likely scam" : detection.score >= 30 ? "Suspicious" : "Safe",
+      reasons: detection.reasons,
+      explanation: detection.explanation,
+      recommended_action: detection.score >= 70
+        ? "Do not click links or share information. Block and report the sender."
+        : detection.score >= 30
+          ? "Proceed with caution and verify through an official channel."
+          : "Looks relatively safe, but still verify unknown senders before acting.",
+      model_name: detection.model,
+      latency_ms: detection.latencyMs,
+    });
+  } catch (historyError) {
+    console.error("insertScanHistory failed (non-fatal):", historyError);
+    record = {
+      id: crypto.randomUUID(),
+      recommended_action: detection.score >= 70
+        ? "Do not click links or share information. Block and report the sender."
+        : detection.score >= 30
+          ? "Proceed with caution and verify through an official channel."
+          : "Looks relatively safe, but still verify unknown senders before acting.",
+    };
+  }
 
   const tactics = detectPsychologyTactics(normalized.cleanedText, detection.reasons);
 

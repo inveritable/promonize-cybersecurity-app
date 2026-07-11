@@ -33,6 +33,7 @@ yarn-error.*
 # local env files
 .env
 .env*.local
+backend/.env
 
 # Google OAuth downloads (paste values into Supabase, not the app)
 client_secret_*.json

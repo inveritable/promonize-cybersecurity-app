@@ -1,4 +1,4 @@
-import { analyzeText } from "./aiService.js";
+import { analyzeText, resolveGroqModel } from "./aiService.js";
 import { findDomainReputation, findNumberReputation } from "./dbStore.js";
 
 function safeHostname(urlString) {
@@ -151,7 +151,7 @@ export async function runDetection({ type, cleanedText, primaryLink, phoneNumber
     indicators,
     confidence,
     signals,
-    model: "llama-3.3-70b-versatile",
+    model: resolveGroqModel(),
     latencyMs: Date.now() - startedAt,
   };
 }

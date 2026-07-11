@@ -30,7 +30,26 @@ function createErrorResponse(err, res) {
     return res.status(500).json({ error: "Server is missing GROQ_API_KEY." });
   }
 
-  return res.status(500).json({ error: "Scan failed" });
+  // Groq SDK / fetch errors often carry status + error.message
+  const status = Number(err?.status || err?.statusCode || 0);
+  const groqMsg =
+    (typeof err?.error?.message === "string" && err.error.message) ||
+    (typeof err?.message === "string" && err.message) ||
+    "";
+
+  if (status === 401 || /invalid api key|incorrect api key|unauthorized/i.test(groqMsg)) {
+    return res.status(502).json({ error: "AI provider rejected the API key. Check GROQ_API_KEY on the server." });
+  }
+  if (status === 429 || /rate limit|quota/i.test(groqMsg)) {
+    return res.status(429).json({ error: "AI provider rate limit hit. Try again in a minute." });
+  }
+  if (status === 400 || /model|deprecat/i.test(groqMsg)) {
+    return res.status(502).json({ error: groqMsg.slice(0, 180) || "AI model request failed." });
+  }
+
+  return res.status(500).json({
+    error: groqMsg && groqMsg !== "Scan failed" ? `Scan failed: ${groqMsg.slice(0, 160)}` : "Scan failed",
+  });
 }
 
 function withScamPatternFloor(response, text) {
@@ -121,15 +140,19 @@ export async function assistantReply(req, res) {
     }
 
     const answer = await answerFollowUpQuestion(question, scan);
-    await insertAssistantActivity({
-      question,
-      answer,
-      scan_id: typeof scan?.id === "string" ? scan.id : null,
-      verdict: typeof scan?.verdict === "string" ? scan.verdict : null,
-      risk_score: Number.isFinite(Number(scan?.riskPercentage))
-        ? Math.max(0, Math.min(100, Math.round(Number(scan.riskPercentage))))
-        : null,
-    });
+    try {
+      await insertAssistantActivity({
+        question,
+        answer,
+        scan_id: typeof scan?.id === "string" ? scan.id : null,
+        verdict: typeof scan?.verdict === "string" ? scan.verdict : null,
+        risk_score: Number.isFinite(Number(scan?.riskPercentage))
+          ? Math.max(0, Math.min(100, Math.round(Number(scan.riskPercentage))))
+          : null,
+      });
+    } catch (activityError) {
+      console.error("assistant activity log failed:", activityError);
+    }
     return res.json({ answer });
   } catch (err) {
     return createErrorResponse(err, res);
@@ -149,15 +172,19 @@ export async function assistantChat(req, res) {
       question,
       lastScan && typeof lastScan === "object" ? lastScan : null,
     );
-    await insertAssistantActivity({
-      question,
-      answer,
-      scan_id: typeof lastScan?.id === "string" ? lastScan.id : null,
-      verdict: typeof lastScan?.verdict === "string" ? lastScan.verdict : null,
-      risk_score: Number.isFinite(Number(lastScan?.riskPercentage))
-        ? Math.max(0, Math.min(100, Math.round(Number(lastScan.riskPercentage))))
-        : null,
-    });
+    try {
+      await insertAssistantActivity({
+        question,
+        answer,
+        scan_id: typeof lastScan?.id === "string" ? lastScan.id : null,
+        verdict: typeof lastScan?.verdict === "string" ? lastScan.verdict : null,
+        risk_score: Number.isFinite(Number(lastScan?.riskPercentage))
+          ? Math.max(0, Math.min(100, Math.round(Number(lastScan.riskPercentage))))
+          : null,
+      });
+    } catch (activityError) {
+      console.error("assistant activity log failed:", activityError);
+    }
     return res.json({ answer });
   } catch (err) {
     return createErrorResponse(err, res);

@@ -41,30 +41,44 @@ function makeLocalId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function resolveApiBaseUrl() {
-  const hostCandidates = [
-    (Constants as unknown as { expoConfig?: { hostUri?: string } }).expoConfig?.hostUri,
-    (Constants as unknown as { expoGoConfig?: { debuggerHost?: string } }).expoGoConfig?.debuggerHost,
-  ].filter(Boolean) as string[];
+/** Production API — always used in release builds so physical devices never hit emulator loopback. */
+const PRODUCTION_API_BASE_URL = "https://api.promonize.com";
 
-  const detectedHost = hostCandidates
-    .map((candidate) => candidate.split(":")[0])
-    .find((host) => host && host !== "localhost" && host !== "127.0.0.1");
+function isEmulatorOnlyUrl(url: string) {
+  return /10\.0\.2\.2|127\.0\.0\.1|localhost/i.test(url);
+}
+
+function resolveApiBaseUrl() {
+  const extraBase = (
+    Constants.expoConfig?.extra as { apiBaseUrl?: string } | undefined
+  )?.apiBaseUrl?.trim();
 
   const envBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL?.trim();
-  if (envBaseUrl) {
-    // Common pitfall: 10.0.2.2 only works on Android emulator, not physical devices.
-    if (envBaseUrl.includes("10.0.2.2") && detectedHost && detectedHost !== "10.0.2.2") {
+  const candidate = envBaseUrl || extraBase || "";
+
+  // Release / store APKs must always talk to production — never emulator loopback.
+  if (!__DEV__) {
+    if (candidate && !isEmulatorOnlyUrl(candidate)) return candidate;
+    return PRODUCTION_API_BASE_URL;
+  }
+
+  // Dev only: allow local backend / emulator URLs.
+  if (candidate) {
+    const hostCandidates = [
+      (Constants as unknown as { expoConfig?: { hostUri?: string } }).expoConfig?.hostUri,
+      (Constants as unknown as { expoGoConfig?: { debuggerHost?: string } }).expoGoConfig?.debuggerHost,
+    ].filter(Boolean) as string[];
+
+    const detectedHost = hostCandidates
+      .map((entry) => entry.split(":")[0])
+      .find((host) => host && host !== "localhost" && host !== "127.0.0.1");
+
+    if (candidate.includes("10.0.2.2") && detectedHost && detectedHost !== "10.0.2.2") {
       return `http://${detectedHost}:3001`;
     }
-    return envBaseUrl;
+    return candidate;
   }
 
-  if (detectedHost) {
-    return `http://${detectedHost}:3001`;
-  }
-
-  // Android emulator loopback to host machine.
   return "http://10.0.2.2:3001";
 }
 
@@ -101,6 +115,9 @@ export async function postJson<T = unknown>(path: string, body: object): Promise
     }
     const p = (payload || {}) as T & { error?: string };
     if (!response.ok) {
+      if (response.status === 401) {
+        throw new Error("Sign in required. Open Settings and sign out, then sign in again.");
+      }
       const errMsg = typeof p?.error === "string" && p.error ? p.error : `Request failed (${response.status})`;
       throw new Error(errMsg);
     }
@@ -118,7 +135,7 @@ export async function postJson<T = unknown>(path: string, body: object): Promise
       )
     ) {
       throw new Error(
-        `Cannot reach the API at ${API_BASE_URL}. Start the backend (e.g. cd backend && npm start). On a physical device, set EXPO_PUBLIC_API_BASE_URL to your computer's LAN IP (Android emulator may use http://10.0.2.2:3001).`,
+        `Cannot reach the API at ${API_BASE_URL}. Check your internet connection. If this is a release build, reinstall the latest APK from the project.`,
       );
     }
     throw e instanceof Error ? e : new Error(msg);

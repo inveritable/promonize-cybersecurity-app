@@ -39,13 +39,22 @@
           "autoVerify": false,
           "data": [
             {
+              "scheme": "promonize",
+              "host": "auth",
+              "pathPrefix": "/callback"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
               "scheme": "https"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
       "adaptiveIcon": {
@@ -60,6 +69,7 @@
     },
     "plugins": ["expo-font", "expo-notifications", "expo-splash-screen", "expo-web-browser"],
     "extra": {
+      "apiBaseUrl": "https://api.promonize.com",
       "eas": {
         "projectId": "f65027d9-067a-48cb-957a-b70200f94a58"
       }

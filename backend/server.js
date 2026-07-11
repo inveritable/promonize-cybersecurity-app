@@ -40,6 +40,19 @@ app.get("/health/db", async (req, res) => {
   }
 });
 
+app.get("/health/ai", (req, res) => {
+  const hasKey = Boolean(process.env.GROQ_API_KEY?.trim());
+  if (!hasKey) {
+    return res.status(503).json({ ok: false, reason: "GROQ_API_KEY is not set" });
+  }
+  return res.status(200).json({
+    ok: true,
+    provider: "groq",
+    keyConfigured: true,
+    model: process.env.GROQ_MODEL?.trim() || "groq/compound",
+  });
+});
+
 const port = Number(process.env.PORT) || 3001;
 const server = app.listen(port, () => {
   console.log(`Server running on port ${port}`);

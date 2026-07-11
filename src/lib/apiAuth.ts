@@ -4,7 +4,10 @@ import { supabase } from "./supabase";
 export async function apiAuthHeaders(
   extra: Record<string, string> = {},
 ): Promise<Record<string, string>> {
-  const headers: Record<string, string> = { ...extra };
+  const headers: Record<string, string> = {
+    "User-Agent": "PromonizeMobile/1.0",
+    ...extra,
+  };
   if (!supabase) return headers;
   try {
     const { data } = await supabase.auth.getSession();
