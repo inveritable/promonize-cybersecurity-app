@@ -20,16 +20,17 @@ console.log(
 );
 
 const g = new Groq({ apiKey: key });
+const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
 try {
   const r = await g.chat.completions.create({
-    model: "groq/compound",
+    model,
     messages: [{ role: "user", content: "Reply with OK only" }],
     max_tokens: 8,
   });
   console.log(
     JSON.stringify({
       ok: true,
-      model: "groq/compound",
+      model,
       reply: String(r.choices?.[0]?.message?.content || "").trim().slice(0, 40),
     }),
   );
@@ -37,6 +38,7 @@ try {
   console.log(
     JSON.stringify({
       ok: false,
+      model,
       status: e?.status || null,
       error: String(e?.error?.message || e.message).slice(0, 160),
     }),

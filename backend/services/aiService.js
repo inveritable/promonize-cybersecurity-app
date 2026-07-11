@@ -1,7 +1,11 @@
 import Groq from "groq-sdk";
 
-/** Groq default model for scans + assistant. */
-export const DEFAULT_GROQ_MODEL = "groq/compound";
+/**
+ * Default model for scans + assistant.
+ * groq/compound needs Llama 4 Scout enabled in the Groq org; until then use gpt-oss.
+ * Override with GROQ_MODEL=groq/compound after enabling blocked models in Groq console.
+ */
+export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 
 export function resolveGroqModel() {
   return process.env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;
@@ -19,6 +23,51 @@ function getGroqClient() {
     throw new Error("Missing GROQ_API_KEY");
   }
   return new Groq({ apiKey: process.env.GROQ_API_KEY });
+}
+
+function isCompoundModel(model) {
+  return String(model || "").startsWith("groq/compound");
+}
+
+/**
+ * Shared chat completion for Promonize.
+ * Compound models get built-in tools; stream stays off so we can parse full replies.
+ */
+async function createGroqCompletion({ messages, maxTokens = 1024, jsonMode = false }) {
+  const model = resolveGroqModel();
+  const groq = getGroqClient();
+
+  /** @type {Record<string, unknown>} */
+  const body = {
+    model,
+    messages,
+    temperature: 1,
+    max_tokens: maxTokens,
+    top_p: 1,
+    stream: false,
+  };
+
+  if (isCompoundModel(model)) {
+    body.compound_custom = {
+      tools: {
+        enabled_tools: ["web_search", "code_interpreter", "visit_website"],
+      },
+    };
+  }
+
+  if (jsonMode) {
+    body.response_format = { type: "json_object" };
+  }
+
+  try {
+    return await groq.chat.completions.create(/** @type {any} */ (body));
+  } catch (error) {
+    const detail = error?.error?.message || error?.message || "Groq request failed";
+    const wrapped = new Error(detail);
+    wrapped.status = error?.status || error?.statusCode;
+    wrapped.error = error?.error;
+    throw wrapped;
+  }
 }
 
 function extractJSON(text) {
@@ -70,20 +119,11 @@ ${label}:
 export async function analyzeText(text, inputType = "text") {
   const prompt = buildPrompt(text, inputType);
 
-  const groq = getGroqClient();
-  let response;
-  try {
-    response = await groq.chat.completions.create({
-      model: resolveGroqModel(),
-      messages: [{ role: "user", content: prompt }],
-    });
-  } catch (error) {
-    const detail = error?.error?.message || error?.message || "Groq request failed";
-    const wrapped = new Error(detail);
-    wrapped.status = error?.status || error?.statusCode;
-    wrapped.error = error?.error;
-    throw wrapped;
-  }
+  const response = await createGroqCompletion({
+    messages: [{ role: "user", content: prompt }],
+    maxTokens: 1024,
+    jsonMode: true,
+  });
 
   const content = response.choices?.[0]?.message?.content;
   const parsed = typeof content === "string" ? extractJSON(content) : null;
@@ -96,7 +136,6 @@ export async function analyzeText(text, inputType = "text") {
 }
 
 export async function answerFollowUpQuestion(question, scan) {
-  const groq = getGroqClient();
   const prompt = `
 You are Promonize, a scam-safety assistant. Answer the user's follow-up question about a recent scam scan.
 
@@ -115,19 +154,10 @@ User question:
 ${question}
 `;
 
-  let response;
-  try {
-    response = await groq.chat.completions.create({
-      model: resolveGroqModel(),
-      messages: [{ role: "user", content: prompt }],
-    });
-  } catch (error) {
-    const detail = error?.error?.message || error?.message || "Groq request failed";
-    const wrapped = new Error(detail);
-    wrapped.status = error?.status || error?.statusCode;
-    wrapped.error = error?.error;
-    throw wrapped;
-  }
+  const response = await createGroqCompletion({
+    messages: [{ role: "user", content: prompt }],
+    maxTokens: 1024,
+  });
 
   const content = response.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) {
@@ -138,7 +168,6 @@ ${question}
 }
 
 export async function answerGeneralQuestion(question, lastScan = null) {
-  const groq = getGroqClient();
   const scanBlock =
     lastScan && typeof lastScan === "object"
       ? `\nOptional recent scan context (only reference if the user is asking about it):\n${JSON.stringify(lastScan, null, 2)}\n`
@@ -166,19 +195,10 @@ User message:
 ${question}
 `;
 
-  let response;
-  try {
-    response = await groq.chat.completions.create({
-      model: resolveGroqModel(),
-      messages: [{ role: "user", content: prompt }],
-    });
-  } catch (error) {
-    const detail = error?.error?.message || error?.message || "Groq request failed";
-    const wrapped = new Error(detail);
-    wrapped.status = error?.status || error?.statusCode;
-    wrapped.error = error?.error;
-    throw wrapped;
-  }
+  const response = await createGroqCompletion({
+    messages: [{ role: "user", content: prompt }],
+    maxTokens: 1024,
+  });
 
   const content = response.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) {

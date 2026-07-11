@@ -40,7 +40,7 @@ export function buildScanResponse({
     confidence: Number.isFinite(Number(confidence)) ? Math.max(0, Math.min(100, Math.round(Number(confidence)))) : 0,
     signals: signals || {},
     meta: {
-      model: model || "groq/compound",
+      model: model || "openai/gpt-oss-120b",
       latencyMs: Number(latencyMs) || null,
     },
   };

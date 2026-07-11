@@ -54,7 +54,7 @@ function detectionToCloudVerdict(local, detection) {
   return {
     riskScore: detection.score,
     signals,
-    modelVersion: detection.model || "groq/compound",
+    modelVersion: detection.model || "openai/gpt-oss-120b",
     confidence: Math.max(0.5, Math.min(0.98, (detection.confidence || 75) / 100)),
     explanation: detection.explanation,
   };
