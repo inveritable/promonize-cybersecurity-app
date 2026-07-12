@@ -4,6 +4,7 @@ builder = "NIXPACKS"
 
 [deploy]
 startCommand = "npm start"
-healthcheckPath = "/health/db"
-healthcheckTimeout = 30
+# Use "/" so deploys succeed even if DB is slow/cold; /health/db still exists for monitoring.
+healthcheckPath = "/"
+healthcheckTimeout = 60
 restartPolicyType = "ON_FAILURE"
