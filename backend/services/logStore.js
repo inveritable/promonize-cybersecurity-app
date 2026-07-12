@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,7 +45,7 @@ function clampCollection(items, limit = 100) {
 export async function recordScanActivity(entry) {
   const store = await ensureStore();
   const savedEntry = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     createdAt: new Date().toISOString(),
     ...entry,
   };
@@ -57,7 +58,7 @@ export async function recordScanActivity(entry) {
 export async function recordAssistantActivity(entry) {
   const store = await ensureStore();
   const savedEntry = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     createdAt: new Date().toISOString(),
     ...entry,
   };

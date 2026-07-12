@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { normalizeInput } from "./inputHandler.js";
 import { insertScanHistory } from "./dbStore.js";
 import { runDetection } from "./detectionEngine.js";
@@ -43,7 +44,7 @@ export async function executeScanPipeline(payload, source = "manual", options = 
   } catch (historyError) {
     console.error("insertScanHistory failed (non-fatal):", historyError);
     record = {
-      id: crypto.randomUUID(),
+      id: randomUUID(),
       recommended_action: detection.score >= 70
         ? "Do not click links or share information. Block and report the sender."
         : detection.score >= 30

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,7 +62,7 @@ function nowIso() {
 export async function insertScanHistory(entry) {
   const store = await ensureStore();
   const saved = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     created_at: nowIso(),
     ...entry,
   };
@@ -106,7 +107,7 @@ export async function clearScanHistory(userId = null) {
 export async function insertAssistantActivity(entry) {
   const store = await ensureStore();
   const saved = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     created_at: nowIso(),
     ...entry,
   };
@@ -124,7 +125,7 @@ export async function upsertReportedNumber(phoneE164, severity = "suspicious") {
     existing.last_reported_at = nowIso();
   } else {
     store.reported_numbers.push({
-      id: crypto.randomUUID(),
+      id: randomUUID(),
       phone_e164: phoneE164,
       report_count: 1,
       severity: severity === "dangerous" ? "dangerous" : "suspicious",
@@ -137,7 +138,7 @@ export async function upsertReportedNumber(phoneE164, severity = "suspicious") {
 export async function insertUserReport(entry) {
   const store = await ensureStore();
   const saved = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     created_at: nowIso(),
     ...entry,
   };
@@ -159,7 +160,7 @@ export async function findNumberReputation(phoneE164) {
 export async function insertShieldEvent(entry) {
   const store = await ensureStore();
   const saved = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     created_at: nowIso(),
     ...entry,
   };
@@ -172,7 +173,7 @@ export async function insertShieldEvents(entries = []) {
   if (!Array.isArray(entries) || entries.length === 0) return [];
   const store = await ensureStore();
   const saved = entries.map((entry) => ({
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     created_at: nowIso(),
     ...entry,
   }));
