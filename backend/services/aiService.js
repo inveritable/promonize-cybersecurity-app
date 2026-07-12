@@ -2,10 +2,10 @@ import Groq from "groq-sdk";
 
 /**
  * Default model for scans + assistant.
- * groq/compound needs Llama 4 Scout enabled in the Groq org; until then use gpt-oss.
- * Override with GROQ_MODEL=groq/compound after enabling blocked models in Groq console.
+ * Requires Llama 4 Scout enabled in Groq org settings (compound depends on it).
+ * Override with GROQ_MODEL if needed.
  */
-export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
+export const DEFAULT_GROQ_MODEL = "groq/compound";
 
 export function resolveGroqModel() {
   return process.env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;

@@ -20,7 +20,7 @@ console.log(
 );
 
 const g = new Groq({ apiKey: key });
-const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
+const model = process.env.GROQ_MODEL?.trim() || "groq/compound";
 try {
   const r = await g.chat.completions.create({
     model,

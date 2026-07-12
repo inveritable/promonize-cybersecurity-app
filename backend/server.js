@@ -49,7 +49,7 @@ app.get("/health/ai", (req, res) => {
     ok: true,
     provider: "groq",
     keyConfigured: true,
-    model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b",
+    model: process.env.GROQ_MODEL?.trim() || "groq/compound",
   });
 });
 
