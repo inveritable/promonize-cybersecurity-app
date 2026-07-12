@@ -31,7 +31,8 @@ function isCompoundModel(model) {
 
 /**
  * Shared chat completion for Promonize.
- * Compound models get built-in tools; stream stays off so we can parse full replies.
+ * stream stays off so we can parse full replies.
+ * Optional GROQ_COMPOUND_TOOLS=1 enables compound_custom tools (can 413 on some plans).
  */
 async function createGroqCompletion({ messages, maxTokens = 1024, jsonMode = false }) {
   const model = resolveGroqModel();
@@ -47,7 +48,10 @@ async function createGroqCompletion({ messages, maxTokens = 1024, jsonMode = fal
     stream: false,
   };
 
-  if (isCompoundModel(model)) {
+  const enableTools =
+    process.env.GROQ_COMPOUND_TOOLS === "1" ||
+    process.env.GROQ_COMPOUND_TOOLS === "true";
+  if (isCompoundModel(model) && enableTools) {
     body.compound_custom = {
       tools: {
         enabled_tools: ["web_search", "code_interpreter", "visit_website"],
