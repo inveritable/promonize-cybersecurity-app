@@ -55,7 +55,8 @@ app.get("/health/ai", (req, res) => {
 
 const port = Number(process.env.PORT) || 3001;
 const server = app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+  const model = process.env.GROQ_MODEL?.trim() || "groq/compound";
+  console.log(`Server running on port ${port} (model=${model})`);
 });
 
 server.on("error", (err) => {
